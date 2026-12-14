@@ -1,0 +1,41 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.35; ranksep=0.55;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#ffffff", color="#8a93a6"];
+  edge [fontname="Helvetica", fontsize=9, color="#5b6478"];
+
+  subgraph cluster_app { label="app/ (composition root)"; style="rounded,filled"; fillcolor="#eef1ff"; color="#9aa8f5";
+    Router [label="router.tsx\n(маршруты, ProtectedRoute)"];
+    Layout [label="Layout.tsx\n(навигация, NotificationCenter)"];
+    Store  [label="store.ts\n(Redux Toolkit store;\nподключает reducers всех фич)", fillcolor="#dfe5ff"];
+  }
+
+  subgraph cluster_features { label="features/ (независимые модули)"; style="rounded,filled"; fillcolor="#f2faf5"; color="#8fd0a8";
+    Auth [label="auth\nLoginPage (container)\nLoginForm (presenter)\nauthSlice"];
+    Dash [label="dashboard\nDashboardPage (container)\nCharts (presenter)\ndashboardApi"];
+    Rev  [label="review\nReviewPage (container)\nProfileTable (presenter)\nfilterProfiles, reviewApi"];
+    Notif[label="notifications\nnotificationsSlice\nNotificationCenter"];
+    Sett [label="settings\nsettingsSlice\nSettingsPage"];
+  }
+
+  subgraph cluster_shared { label="shared/"; style="rounded,filled"; fillcolor="#fff8ec"; color="#e6c27a";
+    Shared [label="AsyncBoundary, StatCard\nuseDebounce"];
+  }
+
+  subgraph cluster_core { label="core/ (доступ к данным)"; style="rounded,filled"; fillcolor="#fdf0f0"; color="#e5a1a1";
+    ApiSlice [label="apiSlice\n(RTK Query, теги кэша)"];
+    BaseQ [label="baseQuery\n(выбор источника)"];
+    Mock [label="mockServer\n(in-memory)"];
+    Real [label="Реальный REST API\n(VITE_API_URL, ML-сервис)", style="rounded,dashed"];
+  }
+
+  Router -> Layout; Router -> Auth; Layout -> Notif [label="рендерит"];
+  Router -> Dash; Router -> Rev; Router -> Sett;
+
+  Dash -> Shared; Rev -> Shared;
+  Auth -> ApiSlice [label="injectEndpoints"]; Dash -> ApiSlice [label="injectEndpoints"]; Rev -> ApiSlice [label="injectEndpoints"];
+  Rev -> Notif [label="dispatch(notify)\n(public API)", color="#2f9e5b", fontcolor="#2f9e5b"];
+  Rev -> Sett [label="читает threshold", color="#2f9e5b", fontcolor="#2f9e5b"];
+  Rev -> Dash [label="invalidatesTags: Stats\n(через кэш)", color="#e5484d", fontcolor="#e5484d", style=dashed];
+
+  ApiSlice -> BaseQ; BaseQ -> Mock; BaseQ -> Real [style=dashed];
+}
