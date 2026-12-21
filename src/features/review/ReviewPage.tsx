@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import type { ReviewStatus } from '../../core/types';
 import { AsyncBoundary } from '../../shared/components/AsyncBoundary';
@@ -12,7 +12,7 @@ import { useGetProfilesQuery, useMakeDecisionMutation } from './reviewApi';
 import { summarize } from './riskAnalysis';
 import { SummaryBar } from './SummaryBar';
 
-/** Container: данные, фильтры, выбор строк, мутации и уведомления. BASELINE: без мемоизации. */
+/** Container: данные, фильтры, выбор строк, мутации и уведомления. */
 export function ReviewPage() {
   countRender('ReviewPage');
   const dispatch = useAppDispatch();
@@ -26,26 +26,37 @@ export function ReviewPage() {
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const query = useDebounce(search);
 
-  // BASELINE: фильтрация, сортировка и сводка выполняются при КАЖДОМ рендере
-  const visible = filterProfiles(data ?? [], { status, query, onlySuspicious, threshold });
-  const summary = summarize(visible, threshold);
+  // useMemo: фильтрация/сортировка и сводка пересчитываются только при смене входных данных,
+  // а не при каждом нажатии клавиши или выборе строки
+  const visible = useMemo(
+    () => filterProfiles(data ?? [], { status, query, onlySuspicious, threshold }),
+    [data, status, query, onlySuspicious, threshold],
+  );
+  const summary = useMemo(() => summarize(visible, threshold), [visible, threshold]);
 
-  const toggle = (id: number) =>
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  // useCallback: стабильные ссылки на обработчики — иначе React.memo у строк бесполезен
+  const toggle = useCallback(
+    (id: number) =>
+      setSelected((prev) => {
+        const next = new Set(prev);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        return next;
+      }),
+    [],
+  );
 
-  const onDecision = async (id: number, s: 'confirmed' | 'rejected') => {
-    try {
-      await makeDecision({ id, status: s }).unwrap();
-      dispatch(notify('success', s === 'confirmed' ? `Профиль #${id} помечен как фейк` : `Профиль #${id} признан настоящим`));
-    } catch {
-      dispatch(notify('error', `Не удалось сохранить решение по профилю #${id}`));
-    }
-  };
+  const onDecision = useCallback(
+    async (id: number, s: 'confirmed' | 'rejected') => {
+      try {
+        await makeDecision({ id, status: s }).unwrap();
+        dispatch(notify('success', s === 'confirmed' ? `Профиль #${id} помечен как фейк` : `Профиль #${id} признан настоящим`));
+      } catch {
+        dispatch(notify('error', `Не удалось сохранить решение по профилю #${id}`));
+      }
+    },
+    [makeDecision, dispatch],
+  );
 
   const confirmSelected = async () => {
     const ids = visible.filter((p) => selected.has(p.id) && p.status === 'pending').map((p) => p.id);

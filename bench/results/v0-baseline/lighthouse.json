@@ -1,0 +1,114 @@
+{
+  "login": {
+    "median": {
+      "score": 97,
+      "fcp": 621.4,
+      "lcp": 621.4,
+      "tbt": 206,
+      "si": 621.4,
+      "cls": 0,
+      "jsTransferKB": 0,
+      "jsRequests": 1,
+      "domNodes": 0,
+      "mainThreadMs": 836.45,
+      "bootupMs": 252.3
+    },
+    "runs": [
+      {
+        "score": 97,
+        "fcp": 753.0365999999999,
+        "lcp": 753.0365999999999,
+        "tbt": 206,
+        "si": 753.0365999999999,
+        "cls": 0,
+        "jsTransferKB": 239.80859375,
+        "jsRequests": 1,
+        "domNodes": null,
+        "mainThreadMs": 874.2360000000002,
+        "bootupMs": 293.93200000000036
+      },
+      {
+        "score": 97,
+        "fcp": 621.397829309082,
+        "lcp": 621.397829309082,
+        "tbt": 192,
+        "si": 621.397829309082,
+        "cls": 0,
+        "jsTransferKB": 0,
+        "jsRequests": 1,
+        "domNodes": null,
+        "mainThreadMs": 665.2159999999994,
+        "bootupMs": 252.2999999999996
+      },
+      {
+        "score": 96,
+        "fcp": 620.134479309082,
+        "lcp": 620.134479309082,
+        "tbt": 226.8854751586914,
+        "si": 620.134479309082,
+        "cls": 0,
+        "jsTransferKB": 0,
+        "jsRequests": 1,
+        "domNodes": null,
+        "mainThreadMs": 836.4519999999984,
+        "bootupMs": 226.0079999999994
+      }
+    ]
+  },
+  "review": {
+    "median": {
+      "score": 70,
+      "fcp": 619.47,
+      "lcp": 619.47,
+      "tbt": 4441,
+      "si": 2832.74,
+      "cls": 0,
+      "jsTransferKB": 0,
+      "jsRequests": 1,
+      "domNodes": 0,
+      "mainThreadMs": 8446.33,
+      "bootupMs": 1550.07
+    },
+    "runs": [
+      {
+        "score": 70,
+        "fcp": 619.468779309082,
+        "lcp": 619.468779309082,
+        "tbt": 4309.941520690918,
+        "si": 2832.744524000019,
+        "cls": 0,
+        "jsTransferKB": 0,
+        "jsRequests": 1,
+        "domNodes": null,
+        "mainThreadMs": 8119.411999994164,
+        "bootupMs": 1550.0719999999926
+      },
+      {
+        "score": 69,
+        "fcp": 617.466129309082,
+        "lcp": 617.466129309082,
+        "tbt": 6419.441520690918,
+        "si": 3607.314679282239,
+        "cls": 0,
+        "jsTransferKB": 0,
+        "jsRequests": 1,
+        "domNodes": null,
+        "mainThreadMs": 11674.76799999882,
+        "bootupMs": 2040.1279999999933
+      },
+      {
+        "score": 70,
+        "fcp": 630.8853293090821,
+        "lcp": 630.8853293090821,
+        "tbt": 4441,
+        "si": 2371.095774203185,
+        "cls": 0,
+        "jsTransferKB": 0,
+        "jsRequests": 1,
+        "domNodes": null,
+        "mainThreadMs": 8446.327999989346,
+        "bootupMs": 1309.1039999999855
+      }
+    ]
+  }
+}

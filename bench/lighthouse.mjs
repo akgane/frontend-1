@@ -26,7 +26,6 @@ for (const [name, cfg] of Object.entries(pages)) {
     const flowResult = await flow.createFlowResult();
     const lhr = flowResult.steps[0].lhr;
     const a = lhr.audits;
-    const reqs = a['network-requests'].details.items.filter((x) => x.resourceType === 'Script');
     rows.push({
       score: Math.round(lhr.categories.performance.score * 100),
       fcp: a['first-contentful-paint'].numericValue,
@@ -34,17 +33,17 @@ for (const [name, cfg] of Object.entries(pages)) {
       tbt: a['total-blocking-time'].numericValue,
       si: a['speed-index'].numericValue,
       cls: a['cumulative-layout-shift'].numericValue,
-      jsTransferKB: reqs.reduce((s, x) => s + x.transferSize, 0) / 1024,
-      jsRequests: reqs.length,
-      domNodes: a['dom-size'].numericValue,
-      mainThreadMs: a['mainthread-work-breakdown'].numericValue,
-      bootupMs: a['bootup-time'].numericValue,
+      totalKB: (a['total-byte-weight']?.numericValue ?? 0) / 1024,
+      requests: a['network-requests'].details.items.length,
+      domNodes: a['dom-size']?.numericValue ?? null,
+      mainThreadMs: a['mainthread-work-breakdown']?.numericValue ?? null,
+      bootupMs: a['bootup-time']?.numericValue ?? null,
     });
     if (i === 0) fs.writeFileSync(path.join(reportsDir, `${name}.html`), await flow.generateReport());
     await page.close();
     console.error(`${name} rep ${i + 1}/${REPS}: score ${rows.at(-1).score}`);
   }
-  result[name] = { median: Object.fromEntries(Object.keys(rows[0]).map((k) => [k, +median(rows.map((r) => r[k])).toFixed(2)])), runs: rows };
+  result[name] = { median: Object.fromEntries(Object.keys(rows[0]).map((k) => [k, +(median(rows.map((r) => r[k] ?? 0))).toFixed(2)])), runs: rows };
 }
 await browser.close();
 server.close();

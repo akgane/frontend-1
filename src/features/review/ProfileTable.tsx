@@ -1,3 +1,4 @@
+import { memo, useMemo } from 'react';
 import type { Profile } from '../../core/types';
 import { countRender } from '../../shared/PerfProfiler';
 import { computeRiskBreakdown } from './riskAnalysis';
@@ -16,17 +17,20 @@ interface RowProps {
   profile: Profile;
   isSelected: boolean;
   suspicious: boolean;
-  onToggle: () => void;
-  onDecision: (status: 'confirmed' | 'rejected') => void;
+  onToggle: (id: number) => void;
+  onDecision: (id: number, status: 'confirmed' | 'rejected') => void;
 }
 
-/** Строка таблицы. BASELINE: без memo, риск пересчитывается при каждом рендере. */
-function ProfileRow({ profile: p, isSelected, suspicious, onToggle, onDecision }: RowProps) {
+/**
+ * Строка таблицы. React.memo: перерисовывается только при смене СВОИХ props
+ * (профиль, флаги выбора/порога). useMemo: дорогой индекс риска считается только при смене профиля.
+ */
+const ProfileRow = memo(function ProfileRow({ profile: p, isSelected, suspicious, onToggle, onDecision }: RowProps) {
   countRender('ProfileRow');
-  const risk = computeRiskBreakdown(p);
+  const risk = useMemo(() => computeRiskBreakdown(p), [p]);
   return (
     <div className={`grid-row${suspicious ? ' suspicious' : ''}`} role="row">
-      <div role="cell"><input type="checkbox" checked={isSelected} onChange={onToggle} aria-label={`Выбрать ${p.username}`} /></div>
+      <div role="cell"><input type="checkbox" checked={isSelected} onChange={() => onToggle(p.id)} aria-label={`Выбрать ${p.username}`} /></div>
       <div role="cell">{p.username}</div>
       <div role="cell">{p.accountAgeDays}</div>
       <div role="cell">{p.followers} / {p.following}</div>
@@ -37,17 +41,17 @@ function ProfileRow({ profile: p, isSelected, suspicious, onToggle, onDecision }
       <div role="cell" className="actions">
         {p.status === 'pending' && (
           <>
-            <button className="danger" onClick={() => onDecision('confirmed')}>Фейк</button>
-            <button onClick={() => onDecision('rejected')}>Настоящий</button>
+            <button className="danger" onClick={() => onDecision(p.id, 'confirmed')}>Фейк</button>
+            <button onClick={() => onDecision(p.id, 'rejected')}>Настоящий</button>
           </>
         )}
       </div>
     </div>
   );
-}
+});
 
-/** Presenter: таблица профилей. BASELINE: рендерит ВСЕ строки сразу, колбэки создаются заново на каждый рендер. */
-export function ProfileTable({ profiles, selected, threshold, onToggle, onDecision }: Props) {
+/** Presenter: таблица профилей. memo: пропускает рендер, если props не менялись (например, при вводе в поиск). */
+export const ProfileTable = memo(function ProfileTable({ profiles, selected, threshold, onToggle, onDecision }: Props) {
   countRender('ProfileTable');
   if (profiles.length === 0) return <p className="muted">Нет профилей по заданным условиям.</p>;
   return (
@@ -69,10 +73,10 @@ export function ProfileTable({ profiles, selected, threshold, onToggle, onDecisi
           profile={p}
           isSelected={selected.has(p.id)}
           suspicious={p.fakeScore >= threshold}
-          onToggle={() => onToggle(p.id)}
-          onDecision={(s) => onDecision(p.id, s)}
+          onToggle={onToggle}
+          onDecision={onDecision}
         />
       ))}
     </div>
   );
-}
+});

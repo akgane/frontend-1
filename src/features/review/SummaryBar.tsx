@@ -1,8 +1,9 @@
+import { memo } from 'react';
 import { countRender } from '../../shared/PerfProfiler';
 import type { Summary } from './riskAnalysis';
 
 /** Presenter: сводка по отображаемым профилям. */
-export function SummaryBar({ summary, selectedCount }: { summary: Summary; selectedCount: number }) {
+export const SummaryBar = memo(function SummaryBar({ summary, selectedCount }: { summary: Summary; selectedCount: number }) {
   countRender('SummaryBar');
   return (
     <div className="summary" aria-label="Сводка">
@@ -14,4 +15,4 @@ export function SummaryBar({ summary, selectedCount }: { summary: Summary; selec
       <span>Выбрано: <strong>{selectedCount}</strong></span>
     </div>
   );
-}
+});

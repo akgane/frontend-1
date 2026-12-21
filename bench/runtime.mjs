@@ -69,17 +69,9 @@ for (let r = 0; r < REPS; r++) {
   await sleep(1500);
   res.mount.heapMB = +(await heap(client)).toFixed(1);
 
-  // T — ввод в поиск (8 символов, 60 мс между нажатиями)
-  await reset(page);
-  await page.click('input[aria-label="Поиск по имени"]');
-  await page.keyboard.type('user_100', { delay: 60 });
-  await sleep(1500);
-  res.typing = summarize(await snap(page));
-
   // S — выбор 10 строк (чекбоксы)
   await reset(page);
   for (let i = 0; i < 10; i++) {
-    await page.evaluate(() => { document.querySelector('input[aria-label="Поиск по имени"]').value = ''; });
     const boxes = await page.$$('input[type=checkbox][aria-label^="Выбрать"]');
     await boxes[i].click();
     await sleep(120);
@@ -95,12 +87,23 @@ for (let r = 0; r < REPS; r++) {
   await sleep(500);
   res.decision = summarize(await snap(page));
 
-  // F — смена фильтра статуса «Ожидают» → «Все»
+  // F — фильтр «только выше порога»: включить и выключить (две смены набора строк)
   await reset(page);
-  await page.select('select[aria-label="Статус"]', 'all');
+  const chk = await page.$('.filters label.row input[type=checkbox]');
+  await chk.click();
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  await sleep(1500);
+  await sleep(1200);
+  await chk.click();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await sleep(1200);
   res.filter = { ...summarize(await snap(page)), domNodes: await page.evaluate(() => document.querySelectorAll('*').length) };
+
+  // T — ввод в поиск (последним: сужает список) (8 символов, 60 мс между нажатиями)
+  await reset(page);
+  await page.click('input[aria-label="Поиск по имени"]');
+  await page.keyboard.type('user_100', { delay: 60 });
+  await sleep(1500);
+  res.typing = summarize(await snap(page));
 
   runs.push(res);
   await ctx.close();

@@ -1,0 +1,148 @@
+{
+  "throttle": 4,
+  "reps": 1,
+  "median": {
+    "mount": {
+      "readyMs": 4180,
+      "commits": 3,
+      "renderMs": 1399.4,
+      "maxCommitMs": 1394.5,
+      "longTaskMs": 7347,
+      "maxEventMs": 0,
+      "renders": {
+        "ReviewPage": 4,
+        "SummaryBar": 1,
+        "ProfileTable": 1,
+        "ProfileRow": 5000
+      },
+      "domNodes": 65057,
+      "heapMB": 31.4
+    },
+    "typing": {
+      "commits": 9,
+      "renderMs": 5011.5,
+      "maxCommitMs": 912.2,
+      "longTaskMs": 21870,
+      "maxEventMs": 4720,
+      "renders": {
+        "ReviewPage": 9,
+        "SummaryBar": 9,
+        "ProfileTable": 9,
+        "ProfileRow": 40015
+      }
+    },
+    "select": {
+      "commits": 10,
+      "renderMs": 21.6,
+      "maxCommitMs": 3.4,
+      "longTaskMs": 0,
+      "maxEventMs": 56,
+      "renders": {
+        "ReviewPage": 10,
+        "SummaryBar": 10,
+        "ProfileTable": 10,
+        "ProfileRow": 150
+      }
+    },
+    "decision": {
+      "commits": 2,
+      "renderMs": 2.5,
+      "maxCommitMs": 1.5,
+      "longTaskMs": 0,
+      "maxEventMs": 72,
+      "renders": {
+        "ReviewPage": 2,
+        "SummaryBar": 2,
+        "ProfileTable": 2,
+        "ProfileRow": 28
+      }
+    },
+    "filter": {
+      "commits": 1,
+      "renderMs": 2.4,
+      "maxCommitMs": 2.4,
+      "longTaskMs": 0,
+      "maxEventMs": 16,
+      "renders": {
+        "ReviewPage": 1,
+        "SummaryBar": 1,
+        "ProfileTable": 1,
+        "ProfileRow": 15
+      },
+      "domNodes": 252
+    }
+  },
+  "runs": [
+    {
+      "mount": {
+        "readyMs": 4180,
+        "commits": 3,
+        "renderMs": 1399.4,
+        "maxCommitMs": 1394.5,
+        "longTaskMs": 7347,
+        "maxEventMs": 0,
+        "renders": {
+          "ReviewPage": 4,
+          "SummaryBar": 1,
+          "ProfileTable": 1,
+          "ProfileRow": 5000
+        },
+        "domNodes": 65057,
+        "heapMB": 31.4
+      },
+      "typing": {
+        "commits": 9,
+        "renderMs": 5011.5,
+        "maxCommitMs": 912.2,
+        "longTaskMs": 21870,
+        "maxEventMs": 4720,
+        "renders": {
+          "ReviewPage": 9,
+          "SummaryBar": 9,
+          "ProfileTable": 9,
+          "ProfileRow": 40015
+        }
+      },
+      "select": {
+        "commits": 10,
+        "renderMs": 21.6,
+        "maxCommitMs": 3.4,
+        "longTaskMs": 0,
+        "maxEventMs": 56,
+        "renders": {
+          "ReviewPage": 10,
+          "SummaryBar": 10,
+          "ProfileTable": 10,
+          "ProfileRow": 150
+        }
+      },
+      "decision": {
+        "commits": 2,
+        "renderMs": 2.5,
+        "maxCommitMs": 1.5,
+        "longTaskMs": 0,
+        "maxEventMs": 72,
+        "renders": {
+          "ReviewPage": 2,
+          "SummaryBar": 2,
+          "ProfileTable": 2,
+          "ProfileRow": 28
+        }
+      },
+      "filter": {
+        "commits": 1,
+        "renderMs": 2.4,
+        "maxCommitMs": 2.4,
+        "longTaskMs": 0,
+        "maxEventMs": 16,
+        "renders": {
+          "ReviewPage": 1,
+          "SummaryBar": 1,
+          "ProfileTable": 1,
+          "ProfileRow": 15
+        },
+        "domNodes": 252
+      }
+    }
+  ]
+}
