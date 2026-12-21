@@ -1,9 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
-import { DashboardPage } from '../features/dashboard';
 import { LoginPage, ProtectedRoute } from '../features/auth';
-import { ReviewPage } from '../features/review';
-import { SettingsPage } from '../features/settings';
 import { Layout } from './Layout';
+import { DashboardPage, ReviewPage, SettingsPage } from './lazyPages';
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },

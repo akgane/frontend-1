@@ -1,7 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { AsyncBoundary } from '../../shared/components/AsyncBoundary';
 import { StatCard } from '../../shared/components/StatCard';
-import { Charts } from './Charts';
 import { useGetStatsQuery } from './dashboardApi';
+
+// Component-level lazy loading: тяжёлая библиотека графиков (recharts) — отдельный чанк.
+const Charts = lazy(() => import('./Charts').then((m) => ({ default: m.Charts })));
 
 /** Container: получает данные, обрабатывает состояния, делегирует отображение. */
 export function DashboardPage() {
@@ -18,7 +21,9 @@ export function DashboardPage() {
               <StatCard label="Подтверждены как фейк" value={data.confirmed} tone="danger" />
               <StatCard label="Признаны настоящими" value={data.rejected} tone="ok" />
             </div>
-            <Charts stats={data} />
+            <Suspense fallback={<p role="status" className="muted">Загрузка графиков…</p>}>
+              <Charts stats={data} />
+            </Suspense>
           </>
         )}
       </AsyncBoundary>
