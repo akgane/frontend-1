@@ -1,0 +1,166 @@
+{
+  "login": {
+    "median": {
+      "score": 99,
+      "fcp": 755.69,
+      "lcp": 755.69,
+      "tbt": 131,
+      "si": 755.69,
+      "cls": 0,
+      "totalKB": 129.51,
+      "requests": 4,
+      "domNodes": 0,
+      "mainThreadMs": 648.26,
+      "bootupMs": 232.39
+    },
+    "runs": [
+      {
+        "score": 98,
+        "fcp": 753.8079,
+        "lcp": 753.8079,
+        "tbt": 155,
+        "si": 753.8079,
+        "cls": 0,
+        "totalKB": 129.509765625,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 648.256,
+        "bootupMs": 260.1759999999997
+      },
+      {
+        "score": 99,
+        "fcp": 757.5788,
+        "lcp": 757.5788,
+        "tbt": 96.5,
+        "si": 757.5788,
+        "cls": 0,
+        "totalKB": 129.509765625,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 686.0400000000005,
+        "bootupMs": 211.86000000000004
+      },
+      {
+        "score": 99,
+        "fcp": 766.6264000000001,
+        "lcp": 766.6264000000001,
+        "tbt": 127,
+        "si": 766.6264000000001,
+        "cls": 0,
+        "totalKB": 129.509765625,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 688.7199999999999,
+        "bootupMs": 233.95999999999958
+      },
+      {
+        "score": 99,
+        "fcp": 751.3189,
+        "lcp": 751.3189,
+        "tbt": 141.5,
+        "si": 751.3189,
+        "cls": 0,
+        "totalKB": 129.509765625,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 548.156,
+        "bootupMs": 231.62399999999965
+      },
+      {
+        "score": 99,
+        "fcp": 755.6916000000001,
+        "lcp": 755.6916000000001,
+        "tbt": 131,
+        "si": 755.6916000000001,
+        "cls": 0,
+        "totalKB": 129.509765625,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 648.0199999999998,
+        "bootupMs": 232.38799999999966
+      }
+    ]
+  },
+  "review": {
+    "median": {
+      "score": 94,
+      "fcp": 752.2,
+      "lcp": 2368.64,
+      "tbt": 239,
+      "si": 1568.85,
+      "cls": 0,
+      "totalKB": 139.18,
+      "requests": 6,
+      "domNodes": 0,
+      "mainThreadMs": 1018.53,
+      "bootupMs": 537.09
+    },
+    "runs": [
+      {
+        "score": 93,
+        "fcp": 752.2047,
+        "lcp": 2351.3070500000003,
+        "tbt": 248.00000000000023,
+        "si": 1568.845076000052,
+        "cls": 0,
+        "totalKB": 139.1767578125,
+        "requests": 6,
+        "domNodes": null,
+        "mainThreadMs": 991.4320000000029,
+        "bootupMs": 531.9160000000026
+      },
+      {
+        "score": 94,
+        "fcp": 760.1515999999999,
+        "lcp": 2380.2274,
+        "tbt": 234,
+        "si": 1529.1121492755237,
+        "cls": 0,
+        "totalKB": 139.1767578125,
+        "requests": 6,
+        "domNodes": null,
+        "mainThreadMs": 1022.3320000000023,
+        "bootupMs": 537.0920000000015
+      },
+      {
+        "score": 89,
+        "fcp": 751.1007,
+        "lcp": 2448.65105,
+        "tbt": 368,
+        "si": 1668.6032679999607,
+        "cls": 0,
+        "totalKB": 139.1767578125,
+        "requests": 6,
+        "domNodes": null,
+        "mainThreadMs": 1236.6960000000022,
+        "bootupMs": 619.1560000000022
+      },
+      {
+        "score": 94,
+        "fcp": 751.0918999999999,
+        "lcp": 2368.63785,
+        "tbt": 239,
+        "si": 1598.5463580000812,
+        "cls": 0,
+        "totalKB": 139.1767578125,
+        "requests": 6,
+        "domNodes": null,
+        "mainThreadMs": 956.5840000000021,
+        "bootupMs": 538.2600000000024
+      },
+      {
+        "score": 96,
+        "fcp": 753.0407,
+        "lcp": 2310.5610500000003,
+        "tbt": 164,
+        "si": 1470.3853880002225,
+        "cls": 0,
+        "totalKB": 139.1767578125,
+        "requests": 6,
+        "domNodes": null,
+        "mainThreadMs": 1018.5280000000013,
+        "bootupMs": 448.8920000000013
+      }
+    ]
+  }
+}

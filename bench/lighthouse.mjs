@@ -21,7 +21,7 @@ for (const [name, cfg] of Object.entries(pages)) {
   for (let i = 0; i < REPS; i++) {
     const page = await browser.newPage();
     if (cfg.auth) await page.evaluateOnNewDocument(() => localStorage.setItem('fakeguard-auth', JSON.stringify({ token: 'mock-jwt-token', username: 'moderator' })));
-    const flow = await startFlow(page, { config: { extends: 'lighthouse:default', settings: { onlyCategories: ['performance'], disableStorageReset: true } } });
+    const flow = await startFlow(page, { config: { extends: 'lighthouse:default', settings: { onlyCategories: ['performance'] } } });
     await flow.navigate(`${url}${cfg.path}`);
     const flowResult = await flow.createFlowResult();
     const lhr = flowResult.steps[0].lhr;

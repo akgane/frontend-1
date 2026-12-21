@@ -1,0 +1,58 @@
+{
+  "chunks": [
+    {
+      "file": "Charts-DXtyqAWP.js",
+      "kind": "js",
+      "rawKB": 405.9,
+      "gzipKB": 110.8,
+      "initial": false
+    },
+    {
+      "file": "index-C2OTq4m2.js",
+      "kind": "js",
+      "rawKB": 401,
+      "gzipKB": 127,
+      "initial": true
+    },
+    {
+      "file": "review-BR-iaqSK.js",
+      "kind": "js",
+      "rawKB": 25.2,
+      "gzipKB": 8.9,
+      "initial": false
+    },
+    {
+      "file": "index-CIP6Uyfl.css",
+      "kind": "css",
+      "rawKB": 3,
+      "gzipKB": 1,
+      "initial": false
+    },
+    {
+      "file": "dashboard-8BbwLnZV.js",
+      "kind": "js",
+      "rawKB": 1.5,
+      "gzipKB": 0.8,
+      "initial": false
+    },
+    {
+      "file": "SettingsPage-DVFh7N1k.js",
+      "kind": "js",
+      "rawKB": 0.7,
+      "gzipKB": 0.5,
+      "initial": false
+    },
+    {
+      "file": "AsyncBoundary-B0hxCNMV.js",
+      "kind": "js",
+      "rawKB": 0.5,
+      "gzipKB": 0.3,
+      "initial": false
+    }
+  ],
+  "totalJsRawKB": 834.8,
+  "totalJsGzipKB": 248.3,
+  "initialJsRawKB": 401,
+  "initialJsGzipKB": 127,
+  "jsChunks": 6
+}

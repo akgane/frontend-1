@@ -1,0 +1,166 @@
+{
+  "login": {
+    "median": {
+      "score": 97,
+      "fcp": 758.45,
+      "lcp": 758.45,
+      "tbt": 186,
+      "si": 758.45,
+      "cls": 0,
+      "totalKB": 242.13,
+      "requests": 4,
+      "domNodes": 0,
+      "mainThreadMs": 701.88,
+      "bootupMs": 279.84
+    },
+    "runs": [
+      {
+        "score": 97,
+        "fcp": 782.1683,
+        "lcp": 782.1683,
+        "tbt": 187.5,
+        "si": 782.1683,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 842.0839999999995,
+        "bootupMs": 247.69999999999962
+      },
+      {
+        "score": 98,
+        "fcp": 767.902,
+        "lcp": 767.902,
+        "tbt": 174.5,
+        "si": 767.902,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 701.8760000000001,
+        "bootupMs": 288.1399999999999
+      },
+      {
+        "score": 96,
+        "fcp": 751.7837,
+        "lcp": 751.7837,
+        "tbt": 212.60815000000002,
+        "si": 751.7837,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 797.7319999999995,
+        "bootupMs": 279.83999999999946
+      },
+      {
+        "score": 97,
+        "fcp": 756.0232000000001,
+        "lcp": 756.0232000000001,
+        "tbt": 186,
+        "si": 756.0232000000001,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 630.5840000000002,
+        "bootupMs": 290.5760000000003
+      },
+      {
+        "score": 99,
+        "fcp": 758.4523999999999,
+        "lcp": 758.4523999999999,
+        "tbt": 97,
+        "si": 758.4523999999999,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 625.388,
+        "bootupMs": 225.73999999999944
+      }
+    ]
+  },
+  "review": {
+    "median": {
+      "score": 68,
+      "fcp": 757.76,
+      "lcp": 757.76,
+      "tbt": 5321,
+      "si": 4266.6,
+      "cls": 0,
+      "totalKB": 242.13,
+      "requests": 4,
+      "domNodes": 0,
+      "mainThreadMs": 10350.66,
+      "bootupMs": 2308.88
+    },
+    "runs": [
+      {
+        "score": 68,
+        "fcp": 753.0527999999999,
+        "lcp": 753.0527999999999,
+        "tbt": 5284.973599999999,
+        "si": 3983.391044147189,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 9913.879999994313,
+        "bootupMs": 1953.1079999999945
+      },
+      {
+        "score": 68,
+        "fcp": 759.9692,
+        "lcp": 759.9692,
+        "tbt": 4933.5,
+        "si": 4094.4054240000078,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 9743.539999995044,
+        "bootupMs": 2014.811999999991
+      },
+      {
+        "score": 68,
+        "fcp": 750.9369999999999,
+        "lcp": 750.9369999999999,
+        "tbt": 5321,
+        "si": 4266.602888000085,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 10350.663999995295,
+        "bootupMs": 2308.8759999999907
+      },
+      {
+        "score": 67,
+        "fcp": 758.9567999999999,
+        "lcp": 758.9567999999999,
+        "tbt": 6332.5,
+        "si": 4725.17722800011,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 11579.563999994754,
+        "bootupMs": 2707.9279999999862
+      },
+      {
+        "score": 67,
+        "fcp": 757.7585999999999,
+        "lcp": 757.7585999999999,
+        "tbt": 5935,
+        "si": 4534.1695320000035,
+        "cls": 0,
+        "totalKB": 242.1328125,
+        "requests": 4,
+        "domNodes": null,
+        "mainThreadMs": 10950.168000000125,
+        "bootupMs": 2518.0959999999836
+      }
+    ]
+  }
+}

@@ -1,56 +1,82 @@
-# FakeGuard — фронтенд системы выявления поддельных профилей
+# FakeGuard — Assignment 2: профилирование и оптимизация производительности
 
-Учебный проект по курсу FrontEnd (Assignment 1): модульная SPA-архитектура на React.
-Тема связана с магистерской диссертацией: интерфейс модератора, который проверяет профили,
-помеченные ML-моделью как подозрительные.
+Продолжение проекта [FakeGuard](https://github.com/akgane/frontend-1) (Assignment 1): интерфейс модератора системы
+выявления поддельных профилей (тема магистерской диссертации). Здесь на странице «Проверка» показывается
+**5000 профилей**, найденные узкие места исследованы профайлерами и устранены. Все изменения лежат в git-истории
+отдельными коммитами и тегами, поэтому «до» и «после» можно собрать и сравнить.
 
-## Стек
-React 19 · TypeScript · Vite · Redux Toolkit + RTK Query · React Router · Recharts · Vitest + Testing Library
+## Версии (git-теги)
 
-## Функциональные модули
-| Модуль | Назначение |
+| Тег | Что внутри |
 |---|---|
-| `features/auth` | вход, защита маршрутов |
-| `features/dashboard` | сводка и графики (Recharts) |
-| `features/review` | очередь проверки профилей, решения «Фейк / Настоящий» |
-| `features/notifications` | уведомления (toast) |
-| `features/settings` | порог подозрительности, имитация ошибок сервера |
+| `v0-baseline` | Исходная версия: 5000 строк, выбор строк, индекс риска, сводка. Без оптимизаций |
+| `v1-memo` | `React.memo`, `useMemo`, `useCallback` |
+| `v2-virtualization` | + виртуализация списка (`react-window`) |
+| `v3-lazy` | + `React.lazy`/`Suspense`: route-level и component-level code splitting. **Итоговая версия** (`main`) |
 
-## Установка и запуск
-Нужен Node.js 18+.
+```bash
+git checkout v0-baseline   # посмотреть исходную версию
+git checkout main          # вернуться к оптимизированной
+```
+
+## Запуск приложения
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm test           # unit- и интеграционные тесты
-npm run build      # production-сборка в dist/
+npm run dev        # http://localhost:5173, логин: moderator / 1234
+npm test           # 4 теста
+npm run build      # production-сборка
 ```
 
-Демо-вход: **moderator / 1234**.
+Размер набора данных задаётся переменной `VITE_PROFILE_COUNT` (по умолчанию 5000, минимум по заданию — 2000).
 
-## Данные (mock API)
-По умолчанию приложение использует встроенный мок-сервер (`src/core/api/mockServer.ts`):
-48 профилей, задержка ответа 500 мс. Чтобы проверить состояние ошибки, включите
-«Имитировать ошибки сервера» на странице «Настройки».
+## Что было «плохо» в baseline
 
-Чтобы подключить реальный REST API, создайте `.env` по образцу `.env.example` и задайте `VITE_API_URL`.
-Ожидаемые маршруты: `POST /auth/login`, `GET /stats`, `GET /profiles`, `POST /profiles/decision`.
+| Проблема | Где | Симптом |
+|---|---|---|
+| Все 5000 строк в DOM (≈65 000 узлов) | `ProfileTable` | долгое монтирование, большой heap |
+| Каждая строка без `memo` | `ProfileRow` | ввод символа / выбор чекбокса перерисовывает все 5000 строк |
+| Новые колбэки на каждый рендер | `ReviewPage` | даже `memo` не помог бы |
+| Фильтр, сортировка и сводка в теле компонента | `ReviewPage` | пересчёт на каждое нажатие клавиши |
+| Дорогой индекс риска на каждый рендер строки | `computeRiskBreakdown` | основная CPU-нагрузка |
+| Один бандл: recharts загружается даже на странице проверки и входа | `router.tsx` | большой initial JS |
+
+## Что сделано
+
+1. **`React.memo`** для `ProfileRow`, `ProfileTable`, `SummaryBar`.
+2. **`useMemo`** для фильтрации/сортировки, сводки и индекса риска строки.
+3. **`useCallback`** для `toggle` и `onDecision` (стабильные ссылки, иначе `memo` не срабатывает).
+4. **Виртуализация** `react-window`: в DOM только видимые строки (~18 вместо 5000).
+5. **Lazy loading**: страницы (`React.lazy` + `Suspense`), графики `recharts` — отдельный чанк;
+   предзагрузка чанка при наведении на пункт меню.
+
+## Измерения
+
+Стенд лежит в `bench/`:
+
+| Скрипт | Что делает |
+|---|---|
+| `bench/runtime.mjs` | React Profiler (production-profiling сборка), Event Timing, Long Tasks, heap; сценарии: монтирование, выбор строк, решение, фильтр, ввод в поиск. CPU ×4 замедление |
+| `bench/lighthouse.mjs` | Lighthouse (mobile-эмуляция) для `/login` и `/review` |
+| `bench/bundle.mjs` | размеры чанков raw/gzip, что грузится на старте |
+| `bench/run.sh <tag> [reps]` | собирает тег во временном worktree и прогоняет всё; результаты в `bench/results/<tag>/` |
+
+```bash
+cd bench && npm install && cd ..
+bash bench/run.sh v0-baseline 5
+bash bench/run.sh v3-lazy 5
+```
+
+Нужен Chrome (`/usr/bin/google-chrome`; путь задан в скриптах). Итоговые таблицы, графики и выводы — в `docs/Report_Assignment2.docx`.
 
 ## Структура
+
 ```
 src/
-  app/            store, router, Layout (composition root)
-  core/           types, RTK Query API, baseQuery, mockServer
-  shared/         переиспользуемые компоненты и хуки
+  app/            store, router, Layout, lazyPages (lazy-маршруты и предзагрузка)
+  core/           типы, RTK Query API, mockServer (5000 профилей)
+  shared/         компоненты, хуки, PerfProfiler (измерительная обёртка <Profiler>)
   features/       auth · dashboard · review · notifications · settings
-  __tests__/      тесты
-docs/             архитектурная диаграмма
+bench/            стенд измерений
+docs/             отчёт, графики, скриншоты профилирования
 ```
-
-Правила зависимостей:
-1. Фича импортирует другую фичу только через её `index.ts`.
-2. `core` и `shared` не импортируют `features`.
-3. Фичи подключают свои эндпоинты к общему API через `injectEndpoints`.
-4. Container-компоненты работают с данными, Presenter-компоненты только рисуют props.
-
-Диаграмма: `docs/architecture.png` (исходник `docs/architecture.dot`).

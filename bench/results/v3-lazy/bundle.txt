@@ -1,0 +1,8 @@
+{"totalJsRawKB":834.8,"totalJsGzipKB":248.3,"initialJsRawKB":401,"initialJsGzipKB":127,"jsChunks":6} 
+   Charts-DXtyqAWP.js 405.9KB / 110.8KB gz
+* index-C2OTq4m2.js 401KB / 127KB gz
+  review-BR-iaqSK.js 25.2KB / 8.9KB gz
+  index-CIP6Uyfl.css 3KB / 1KB gz
+  dashboard-8BbwLnZV.js 1.5KB / 0.8KB gz
+  SettingsPage-DVFh7N1k.js 0.7KB / 0.5KB gz
+  AsyncBoundary-B0hxCNMV.js 0.5KB / 0.3KB gz

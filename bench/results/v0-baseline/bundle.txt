@@ -1,3 +1,3 @@
 {"totalJsRawKB":813.5,"totalJsGzipKB":239.6,"initialJsRawKB":813.5,"initialJsGzipKB":239.6,"jsChunks":1} 
- * index-BmqMmoEG.js 813.5KB / 239.6KB gz
+ * index-Dpi-CWza.js 813.5KB / 239.6KB gz
   index-CIP6Uyfl.css 3KB / 1KB gz

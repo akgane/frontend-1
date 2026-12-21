@@ -1,0 +1,90 @@
+{
+  "login": {
+    "fcp": 1912,
+    "lcp": 1912,
+    "rowsAt": 0,
+    "transferKB": 248.1,
+    "requests": 4,
+    "runs": [
+      {
+        "fcp": 1944,
+        "lcp": 1944,
+        "rowsAt": 0,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      },
+      {
+        "fcp": 1912,
+        "lcp": 1912,
+        "rowsAt": 0,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      },
+      {
+        "fcp": 1968,
+        "lcp": 1968,
+        "rowsAt": 0,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      },
+      {
+        "fcp": 1888,
+        "lcp": 1888,
+        "rowsAt": 0,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      },
+      {
+        "fcp": 1908,
+        "lcp": 1908,
+        "rowsAt": 0,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      }
+    ]
+  },
+  "review": {
+    "fcp": 1988,
+    "lcp": 1988,
+    "rowsAt": 2648.3,
+    "transferKB": 248.1,
+    "requests": 4,
+    "runs": [
+      {
+        "fcp": 2008,
+        "lcp": 2008,
+        "rowsAt": 2727.600000000093,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      },
+      {
+        "fcp": 1980,
+        "lcp": 1980,
+        "rowsAt": 2634.399999999907,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      },
+      {
+        "fcp": 1912,
+        "lcp": 1912,
+        "rowsAt": 2577.600000000093,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      },
+      {
+        "fcp": 2028,
+        "lcp": 2028,
+        "rowsAt": 2711.2999999998137,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      },
+      {
+        "fcp": 1988,
+        "lcp": 1988,
+        "rowsAt": 2648.2999999998137,
+        "transferKB": 248.0966796875,
+        "requests": 4
+      }
+    ]
+  }
+}

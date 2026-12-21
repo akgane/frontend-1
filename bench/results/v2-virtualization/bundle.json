@@ -1,0 +1,23 @@
+{
+  "chunks": [
+    {
+      "file": "index-CyyAYXkw.js",
+      "kind": "js",
+      "rawKB": 831.8,
+      "gzipKB": 245.6,
+      "initial": true
+    },
+    {
+      "file": "index-CIP6Uyfl.css",
+      "kind": "css",
+      "rawKB": 3,
+      "gzipKB": 1,
+      "initial": false
+    }
+  ],
+  "totalJsRawKB": 831.8,
+  "totalJsGzipKB": 245.6,
+  "initialJsRawKB": 831.8,
+  "initialJsGzipKB": 245.6,
+  "jsChunks": 1
+}
