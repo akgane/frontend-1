@@ -1,4 +1,6 @@
 import { memo, useMemo } from 'react';
+import { List } from 'react-window';
+import type { RowComponentProps } from 'react-window';
 import type { Profile } from '../../core/types';
 import { countRender } from '../../shared/PerfProfiler';
 import { computeRiskBreakdown } from './riskAnalysis';
@@ -50,9 +52,37 @@ const ProfileRow = memo(function ProfileRow({ profile: p, isSelected, suspicious
   );
 });
 
-/** Presenter: таблица профилей. memo: пропускает рендер, если props не менялись (например, при вводе в поиск). */
+const ROW_HEIGHT = 44;
+const VIEWPORT_HEIGHT = 560;
+
+type VirtualRowProps = Omit<Props, 'profiles' | 'selected'> & { profiles: Profile[]; selected: Set<number> };
+
+/** Тонкая обёртка для react-window: позиционирует строку; сама строка (memo) не знает о виртуализации. */
+function VirtualRow({ index, style, profiles, selected, threshold, onToggle, onDecision }: RowComponentProps<VirtualRowProps>) {
+  const p = profiles[index];
+  return (
+    <div style={style} role="presentation">
+      <ProfileRow
+        profile={p}
+        isSelected={selected.has(p.id)}
+        suspicious={p.fakeScore >= threshold}
+        onToggle={onToggle}
+        onDecision={onDecision}
+      />
+    </div>
+  );
+}
+
+/**
+ * Presenter: таблица профилей с виртуализацией (react-window):
+ * в DOM находятся только видимые строки + небольшой запас (overscan), а не все 5000.
+ */
 export const ProfileTable = memo(function ProfileTable({ profiles, selected, threshold, onToggle, onDecision }: Props) {
   countRender('ProfileTable');
+  const rowProps = useMemo(
+    () => ({ profiles, selected, threshold, onToggle, onDecision }),
+    [profiles, selected, threshold, onToggle, onDecision],
+  );
   if (profiles.length === 0) return <p className="muted">Нет профилей по заданным условиям.</p>;
   return (
     <div className="grid-table" role="table" aria-rowcount={profiles.length}>
@@ -67,16 +97,14 @@ export const ProfileTable = memo(function ProfileTable({ profiles, selected, thr
         <div role="columnheader">Статус</div>
         <div role="columnheader" />
       </div>
-      {profiles.map((p) => (
-        <ProfileRow
-          key={p.id}
-          profile={p}
-          isSelected={selected.has(p.id)}
-          suspicious={p.fakeScore >= threshold}
-          onToggle={onToggle}
-          onDecision={onDecision}
-        />
-      ))}
+      <List
+        rowComponent={VirtualRow}
+        rowCount={profiles.length}
+        rowHeight={ROW_HEIGHT}
+        rowProps={rowProps}
+        overscanCount={4}
+        style={{ height: Math.min(VIEWPORT_HEIGHT, profiles.length * ROW_HEIGHT) }}
+      />
     </div>
   );
 });
