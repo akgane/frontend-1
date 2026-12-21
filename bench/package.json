@@ -1,0 +1,7 @@
+{
+  "name": "fakeguard-bench",
+  "private": true,
+  "type": "module",
+  "description": "Стенд измерений производительности для Assignment 2",
+  "dependencies": { "lighthouse": "*", "puppeteer-core": "*" }
+}
