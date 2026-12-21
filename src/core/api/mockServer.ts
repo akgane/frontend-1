@@ -16,14 +16,17 @@ function mulberry32(seed: number) {
   };
 }
 
+/** Размер набора данных. Для Assignment 2 по умолчанию 5000 (минимум по заданию — 2000). */
+const PROFILE_COUNT = Number(import.meta.env.VITE_PROFILE_COUNT ?? 5000);
+
 function seedProfiles(): Profile[] {
   const rnd = mulberry32(42);
-  return Array.from({ length: 48 }, (_, i) => {
+  return Array.from({ length: PROFILE_COUNT }, (_, i) => {
     const fake = rnd() < 0.45;
     const fakeScore = fake ? 0.55 + rnd() * 0.45 : rnd() * 0.6;
     return {
       id: i + 1,
-      username: `user_${String(1000 + i * 7)}`,
+      username: `user_${String(10000 + i * 7)}`,
       accountAgeDays: Math.round(fake ? rnd() * 60 : 30 + rnd() * 1500),
       followers: Math.round(fake ? rnd() * 80 : rnd() * 3000),
       following: Math.round(fake ? 400 + rnd() * 3000 : rnd() * 800),
