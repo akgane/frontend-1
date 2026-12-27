@@ -1,4 +1,33 @@
-# FakeGuard — Assignment 2: профилирование и оптимизация производительности
+# FakeGuard — Assignment 3: реактивная обработка данных, вложенная маршрутизация и RBAC
+
+Продолжение проекта [FakeGuard](https://github.com/akgane/frontend-1) (Assignment 1–2): интерфейс модератора системы
+выявления поддельных профилей. В Assignment 3 добавлены каталог профилей с серверным поиском через
+**Redux Toolkit `createAsyncThunk`**, вложенные маршруты с параметрами и фильтрами в query string,
+и **разграничение доступа для трёх ролей**. Работа лежит в ветке `assignment-3`.
+
+## Assignment 3: кратко
+
+| Требование | Где в коде |
+|---|---|
+| `createAsyncThunk` для API, состояния loading / success / error | `features/profiles/profilesSlice.ts`, `features/admin/adminSlice.ts`, `features/auth/authSlice.ts` |
+| Связь асинхронных данных с роутингом | `features/profiles/useProfileSearch.ts` (URL → thunk), loader карточки в `app/routes.tsx` |
+| Гонки и лишние запросы | `requestId`-проверка в reducer'ах, `abort()` в cleanup и через `request.signal`, `condition` (кэш 30 с, двойной клик), debounce 400 мс |
+| Вложенные маршруты и общие layout'ы | `Layout` → `ProfilesLayout` → `ProfileDetailLayout`; `AdminLayout` |
+| Динамические параметры | `/profiles/:profileId/(history\|similar)` |
+| Фильтрация через query string | `features/profiles/searchParams.ts` (`?q&status&minScore&sort&page`) |
+| Сохранение состояния навигации | фильтры в URL, ссылки сохраняют `search`, меню помнит последний поиск, возврат после входа на исходный URL, `ScrollRestoration` |
+| Lazy-маршруты | `React.lazy` внутри guard'ов, `lazy` React Router для модуля профилей (`app/lazyPages.ts`, `app/routes.tsx`) |
+| Роли, защищённые маршруты, ограничение модулей | `core/auth/permissions.ts`, `app/access.ts`, `features/auth/guards.tsx`, проверки в `core/api/mockServer.ts` |
+| Тесты несанкционированного доступа | `src/__tests__/routing.rbac.test.tsx`, `src/__tests__/asyncThunks.test.ts` |
+
+Документы: [спецификация ролей](docs/ROLES.md) · диаграммы `docs/img/fig-routes.png`, `docs/img/fig-flow.png`
+(исходник `docs/diagrams/assignment3.html`) · отчёт `docs/Report_Assignment3.docx`.
+
+Демо-входы (пароль `1234`): `admin` — администратор, `manager` — менеджер, `user` — пользователь.
+
+---
+
+# Assignment 2: профилирование и оптимизация производительности
 
 Продолжение проекта [FakeGuard](https://github.com/akgane/frontend-1) (Assignment 1): интерфейс модератора системы
 выявления поддельных профилей (тема магистерской диссертации). Здесь на странице «Проверка» показывается
@@ -23,8 +52,8 @@ git checkout main          # вернуться к оптимизированн�
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173, логин: moderator / 1234
-npm test           # 4 теста
+npm run dev        # http://localhost:5173, логины: admin / manager / user, пароль 1234
+npm test           # 31 тест
 npm run build      # production-сборка
 ```
 
@@ -73,10 +102,10 @@ bash bench/run.sh v3-lazy 5
 
 ```
 src/
-  app/            store, router, Layout, lazyPages (lazy-маршруты и предзагрузка)
-  core/           типы, RTK Query API, mockServer (5000 профилей)
+  app/            store, routes (дерево маршрутов, loader'ы), access (правила модулей), listeners (401/403), Layout, lazyPages
+  core/           типы, auth/permissions (роли и права), api: http (транспорт), RTK Query, createApiThunk, mockServer
   shared/         компоненты, хуки, PerfProfiler (измерительная обёртка <Profiler>)
-  features/       auth · dashboard · review · notifications · settings
+  features/       auth (guards) · profiles · admin · dashboard · review · notifications · settings
 bench/            стенд измерений
 docs/             отчёт, графики, скриншоты профилирования
 ```

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>FakeGuard — Assignment 3 diagrams</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; padding: 24px; background: #fff; color: #1c2024; }
+  figure { margin: 0 0 40px; padding: 18px 22px; width: 1040px; border: 1px solid #e2e4ea; border-radius: 12px; background: #fff; }
+  h2 { margin: 0 0 14px; font-size: 18px; }
+
+  /* ---------- route tree */
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree ul { margin-left: 26px; padding-left: 18px; border-left: 2px solid #c9cfdd; }
+  .tree li { position: relative; margin: 6px 0; }
+  .tree ul > li::before { content: ""; position: absolute; left: -18px; top: 15px; width: 16px; border-top: 2px solid #c9cfdd; }
+  .node { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 8px; border: 1px solid #c9cfdd; background: #f8f9fb; font-size: 13.5px; }
+  .path { font-family: Consolas, monospace; font-weight: 600; }
+  .el { color: #444; }
+  .tag { font-size: 11.5px; padding: 1px 7px; border-radius: 9px; font-weight: 600; }
+  .t-auth { background: #fff1d6; color: #8a5a00; }
+  .t-perm { background: #fde7e8; color: #b42318; }
+  .t-lazy { background: #e6f6ec; color: #23753f; }
+  .t-rrlazy { background: #def4f9; color: #0b6e84; }
+  .t-loader { background: #e9edff; color: #2b44c9; }
+  .t-layout { background: #f1e9ff; color: #6a2bc9; }
+  .t-query { background: #f3f3f3; color: #333; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 12.5px; color: #444; }
+
+  /* ---------- data flow */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; align-items: stretch; }
+  .box { position: relative; border: 1px solid #c9cfdd; border-radius: 10px; padding: 10px 12px; background: #f8f9fb; font-size: 12.5px; line-height: 1.45; }
+  .box h3 { margin: 0 0 6px; font-size: 13.5px; }
+  .box code { font-family: Consolas, monospace; font-size: 12px; }
+  .box:not(:last-child)::after { content: "➜"; position: absolute; right: -27px; top: 42%; font-size: 20px; color: #5b6478; }
+  .b1 { background: #f1e9ff; } .b2 { background: #e9edff; } .b3 { background: #fff1d6; } .b4 { background: #fde7e8; } .b5 { background: #e6f6ec; }
+  .back { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .note { border-left: 4px solid #4f6ef7; padding: 6px 10px; background: #f6f7fb; font-size: 12.5px; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<figure id="fig-routes">
+  <h2>Routing architecture (React Router 7, data router)</h2>
+  <ul class="tree">
+    <li><span class="node"><span class="path">/login</span><span class="el">LoginPage</span></span></li>
+    <li><span class="node"><span class="el">ProtectedRoute</span><span class="tag t-auth">authenticated</span><span class="el">→ else redirect /login (state.from = path+query)</span></span>
+      <ul>
+        <li><span class="node"><span class="el">Layout</span><span class="tag t-layout">shared layout</span><span class="el">menu filtered by role · Suspense · toasts · errorElement</span></span>
+          <ul>
+            <li><span class="node"><span class="path">/</span><span class="el">Dashboard</span><span class="tag t-perm">dashboard:view</span><span class="tag t-lazy">React.lazy</span></span></li>
+            <li><span class="node"><span class="path">/profiles</span><span class="tag t-perm">profiles:read</span><span class="el">ProfilesLayout (filters + list)</span><span class="tag t-layout">nested layout</span><span class="tag t-rrlazy">route.lazy</span><span class="tag t-query">?q&amp;status&amp;minScore&amp;sort&amp;page</span></span>
+              <ul>
+                <li><span class="node"><span class="path">(index)</span><span class="el">“select a profile”</span></span></li>
+                <li><span class="node"><span class="path">:profileId</span><span class="el">ProfileDetailLayout (tabs)</span><span class="tag t-loader">loader → fetchProfile thunk</span><span class="tag t-layout">nested layout</span></span>
+                  <ul>
+                    <li><span class="node"><span class="path">(index)</span><span class="el">Overview · decision buttons only with profiles:decide</span></span></li>
+                    <li><span class="node"><span class="path">history</span><span class="el">decision history</span></span></li>
+                    <li><span class="node"><span class="path">similar</span><span class="el">similar profiles</span></span></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><span class="node"><span class="path">/review</span><span class="el">Review queue (5000 rows, RTK Query)</span><span class="tag t-perm">review:queue</span><span class="tag t-lazy">React.lazy</span></span></li>
+            <li><span class="node"><span class="path">/settings</span><span class="el">Moderation threshold</span><span class="tag t-perm">settings:threshold</span><span class="tag t-lazy">React.lazy</span></span></li>
+            <li><span class="node"><span class="path">/admin</span><span class="el">AdminLayout (tabs filtered by role)</span><span class="tag t-perm">admin:users | audit:read | admin:system</span><span class="tag t-lazy">React.lazy</span></span>
+              <ul>
+                <li><span class="node"><span class="path">(index)</span><span class="el">redirect to the first allowed tab</span></span></li>
+                <li><span class="node"><span class="path">users</span><span class="el">users &amp; roles</span><span class="tag t-perm">admin:users</span></span></li>
+                <li><span class="node"><span class="path">audit</span><span class="el">decision log</span><span class="tag t-perm">audit:read</span></span></li>
+                <li><span class="node"><span class="path">system</span><span class="el">API failure simulation</span><span class="tag t-perm">admin:system</span></span></li>
+              </ul>
+            </li>
+            <li><span class="node"><span class="path">*</span><span class="el">404 NotFound</span></span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <div class="legend">
+    <span class="tag t-auth">authentication guard</span>
+    <span class="tag t-perm">RequireAccess (permission)</span>
+    <span class="tag t-layout">layout with &lt;Outlet&gt;</span>
+    <span class="tag t-lazy">React.lazy inside guard — no chunk without access</span>
+    <span class="tag t-rrlazy">React Router lazy — chunk ∥ loader</span>
+    <span class="tag t-loader">route loader</span>
+    <span class="tag t-query">query-string state</span>
+  </div>
+</figure>
+
+<figure id="fig-flow">
+  <h2>Asynchronous data flow: URL → createAsyncThunk → store → UI</h2>
+  <div class="flow">
+    <div class="box b1"><h3>1. URL / input</h3>Typing → local state → <code>useDebounce(400 ms)</code> → <code>setSearchParams</code> (replace).<br />Selects and pager write to the URL directly.</div>
+    <div class="box b2"><h3>2. useProfileSearch</h3><code>parseSearch</code> validates the URL; canonical key = <code>toQueryString</code>.<br /><code>useEffect([key])</code> → <code>dispatch(searchProfiles)</code>; cleanup → <code>promise.abort()</code>.</div>
+    <div class="box b3"><h3>3. createAsyncThunk</h3><code>condition</code>: same key + fresh (&lt; 30 s) → no request.<br /><code>signal</code> passed to transport.<br />errors → <code>rejectWithValue(ApiError)</code>.</div>
+    <div class="box b4"><h3>4. Transport + server</h3><code>http.ts</code>: Bearer token, abortable delay, error normalisation.<br />Mock server verifies token signature, expiry and role permission → 401 / 403.</div>
+    <div class="box b5"><h3>5. Reducers → UI</h3><code>pending/fulfilled/rejected</code> accepted only if <code>meta.requestId</code> is current; aborted ≠ error.<br />UI: loading (dimmed stale list), error + retry, data.</div>
+  </div>
+  <div class="back">
+    <div class="note"><b>Detail page:</b> route <code>loader</code> dispatches <code>fetchProfile</code>; React Router aborts <code>request.signal</code> on a new navigation → <code>thunk.abort()</code>. <code>shouldRevalidate</code> skips reloads when only filters change.</div>
+    <div class="note"><b>Mutations:</b> <code>decideProfile</code> — optimistic update in <code>pending</code>, rollback in <code>rejected</code>; <code>condition</code> blocks double clicks; then invalidates RTK Query tags (dashboard, queue).</div>
+    <div class="note"><b>Listener middleware:</b> any rejected action with status 401 → <code>sessionExpired</code> → <code>ProtectedRoute</code> redirects to /login; 403 → notification. Logout clears all user data.</div>
+  </div>
+</figure>
+
+</body>
+</html>
