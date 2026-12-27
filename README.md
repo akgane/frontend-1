@@ -20,9 +20,6 @@
 | Роли, защищённые маршруты, ограничение модулей | `core/auth/permissions.ts`, `app/access.ts`, `features/auth/guards.tsx`, проверки в `core/api/mockServer.ts` |
 | Тесты несанкционированного доступа | `src/__tests__/routing.rbac.test.tsx`, `src/__tests__/asyncThunks.test.ts` |
 
-Документы: [спецификация ролей](docs/ROLES.md) · диаграммы `docs/img/fig-routes.png`, `docs/img/fig-flow.png`
-(исходник `docs/diagrams/assignment3.html`) · отчёт `docs/Report_Assignment3.docx`.
-
 Демо-входы (пароль `1234`): `admin` — администратор, `manager` — менеджер, `user` — пользователь.
 
 ---
@@ -96,7 +93,7 @@ bash bench/run.sh v0-baseline 5
 bash bench/run.sh v3-lazy 5
 ```
 
-Нужен Chrome (`/usr/bin/google-chrome`; путь задан в скриптах). Итоговые таблицы, графики и выводы — в `docs/Report_Assignment2.docx`.
+Нужен Chrome (`/usr/bin/google-chrome`; путь задан в скриптах).
 
 ## Структура
 
@@ -107,5 +104,4 @@ src/
   shared/         компоненты, хуки, PerfProfiler (измерительная обёртка <Profiler>)
   features/       auth (guards) · profiles · admin · dashboard · review · notifications · settings
 bench/            стенд измерений
-docs/             отчёт, графики, скриншоты профилирования
 ```
