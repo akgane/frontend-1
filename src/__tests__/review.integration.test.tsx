@@ -1,16 +1,13 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
-import { makeStore } from '../app/store';
 import { ReviewPage } from '../features/review';
 import { NotificationCenter } from '../features/notifications';
-import { resetMockDb } from '../core/api/mockServer';
+import { storeAs } from './helpers';
 
 describe('ReviewPage + мок-API', () => {
-  beforeEach(() => resetMockDb());
-
   it('показывает loading, затем данные, а решение вызывает уведомление', async () => {
-    const store = makeStore();
+    const store = storeAs('manager');
     render(
       <Provider store={store}>
         <ReviewPage />
@@ -24,7 +21,7 @@ describe('ReviewPage + мок-API', () => {
   });
 
   it('показывает ошибку при сбое API', async () => {
-    const store = makeStore();
+    const store = storeAs('manager');
     store.dispatch({ type: 'settings/setSimulateErrors', payload: true });
     render(
       <Provider store={store}>

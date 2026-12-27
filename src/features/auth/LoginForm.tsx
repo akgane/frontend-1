@@ -9,7 +9,7 @@ interface Props {
 
 /** Presenter: только отображение и локальное состояние полей, без бизнес-логики. */
 export function LoginForm({ isLoading, errorMessage, onSubmit }: Props) {
-  const [username, setUsername] = useState('moderator');
+  const [username, setUsername] = useState('manager');
   const [password, setPassword] = useState('');
 
   const submit = (e: FormEvent) => {
@@ -20,7 +20,12 @@ export function LoginForm({ isLoading, errorMessage, onSubmit }: Props) {
   return (
     <form className="card login" onSubmit={submit}>
       <h1>FakeGuard</h1>
-      <p className="muted">Вход для модераторов. Демо: moderator / 1234</p>
+      <p className="muted">Демо-учётные записи (пароль 1234):</p>
+      <ul className="muted demo-users">
+        <li><code>admin</code> — администратор</li>
+        <li><code>manager</code> — менеджер</li>
+        <li><code>user</code> — пользователь</li>
+      </ul>
       <label className="field">
         Логин
         <input value={username} onChange={(e) => setUsername(e.target.value)} />

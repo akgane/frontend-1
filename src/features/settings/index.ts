@@ -1,1 +1,1 @@
-export { settingsReducer, selectThreshold, selectSimulateErrors } from './settingsSlice';
+export { settingsReducer, selectThreshold, selectSimulateErrors, setSimulateErrors } from './settingsSlice';

@@ -46,3 +46,32 @@ main { max-width: 1200px; margin: 24px auto; padding: 0 24px; }
 .toast.error { background: #e5484d; }
 .toast button { background: transparent; color: #fff; border: none; font-size: 18px; padding: 0 4px; }
 @media (max-width: 800px) { .stats-row { grid-template-columns: 1fr 1fr; } .grid-2 { grid-template-columns: 1fr; } }
+/* ---------- Assignment 3 */
+.nav-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, #4f6ef7 0 40%, transparent 40%); background-size: 200% 100%; animation: navprog 1s linear infinite; z-index: 10; }
+@keyframes navprog { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.role-badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #eef0f4; color: #333; }
+.role-badge.admin { background: #fde7e8; color: #b42318; }
+.role-badge.manager { background: #e9edff; color: #2b44c9; }
+.role-badge.user { background: #e6f6ec; color: #23753f; }
+.master-detail { display: grid; grid-template-columns: minmax(280px, 1fr) 2fr; gap: 16px; align-items: start; }
+.list-pane { padding: 10px; transition: opacity .15s; }
+.list-pane.stale { opacity: .55; }
+.profile-list { list-style: none; margin: 0; padding: 0; }
+.profile-list li a { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 6px; color: inherit; text-decoration: none; font-size: 14px; }
+.profile-list li a:hover { background: #f4f5f8; }
+.profile-list li.active a, .profile-list li a.active { background: #e9edff; }
+.pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 8px; }
+.badge { padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #eef0f4; }
+.badge.confirmed { background: #fde7e8; color: #b42318; }
+.badge.rejected { background: #e6f6ec; color: #23753f; }
+.tabs { display: flex; gap: 6px; margin: 4px 0 14px; border-bottom: 1px solid #e2e4ea; }
+.tabs a { padding: 6px 10px; color: #555; text-decoration: none; border-bottom: 2px solid transparent; }
+.tabs a.active { color: #2b44c9; border-bottom-color: #4f6ef7; }
+.detail-head { display: flex; gap: 12px; align-items: center; }
+.detail-head h2 { margin: 0; }
+.facts { display: grid; grid-template-columns: 200px 1fr; gap: 6px 12px; margin: 0 0 16px; font-size: 14px; }
+.facts dt { color: #6b7280; }
+.facts dd { margin: 0; }
+.forbidden h1 { color: #b42318; }
+.demo-users { margin: 0 0 12px; padding-left: 18px; font-size: 14px; }
+@media (max-width: 900px) { .master-detail { grid-template-columns: 1fr; } }

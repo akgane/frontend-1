@@ -2,8 +2,9 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
 
 /**
- * Единственный экземпляр API. Фичи подключают свои эндпоинты через injectEndpoints,
- * поэтому не знают друг о друге, но делят общий кэш и систему тегов.
+ * RTK Query (из Assignment 1–2) обслуживает дашборд и очередь проверки.
+ * Новые модули Assignment 3 (каталог, карточка профиля, администрирование) работают
+ * через createAsyncThunk; оба механизма используют общий транспорт http.ts.
  */
 export const api = createApi({
   reducerPath: 'api',

@@ -4,3 +4,6 @@ dist-profiling
 *.log
 .env
 bench/node_modules
+
+# Файл с условием задания (не публикуется)
+/Ass*ment*.docx

@@ -1,14 +1,14 @@
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
-import { selectSimulateErrors, selectThreshold, setSimulateErrors, setThreshold } from './settingsSlice';
+import { selectThreshold, setThreshold } from './settingsSlice';
 
+/** Рабочие настройки модерации (менеджер, администратор). Системные — в модуле «Управление». */
 export function SettingsPage() {
   const dispatch = useAppDispatch();
   const threshold = useAppSelector(selectThreshold);
-  const simulateErrors = useAppSelector(selectSimulateErrors);
 
   return (
     <section>
-      <h1>Настройки</h1>
+      <h1>Настройки модерации</h1>
       <label className="field">
         Порог подозрительности: <strong>{threshold.toFixed(2)}</strong>
         <input
@@ -19,14 +19,6 @@ export function SettingsPage() {
           value={threshold}
           onChange={(e) => dispatch(setThreshold(Number(e.target.value)))}
         />
-      </label>
-      <label className="field row">
-        <input
-          type="checkbox"
-          checked={simulateErrors}
-          onChange={(e) => dispatch(setSimulateErrors(e.target.checked))}
-        />
-        Имитировать ошибки сервера (для демонстрации)
       </label>
     </section>
   );
